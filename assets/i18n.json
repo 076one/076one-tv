@@ -1,0 +1,302 @@
+{
+ "  (خروج)": [
+  "  (sign out)"
+ ],
+ " (بازیابی حساب از طریق رله‌ها روشن)": [
+  " (account recovery via relays on)"
+ ],
+ " از ": [
+  " of "
+ ],
+ " ثانیه تونل تأییدشده نساخت": [
+  " s did not build a verified tunnel"
+ ],
+ " ثانیه دیگر…": [
+  " s…"
+ ],
+ " ثانیه — ": [
+  " s — "
+ ],
+ " مکان دریافت شد": [
+  " locations received"
+ ],
+ " مکان=": [
+  " location="
+ ],
+ " — ": [
+  " — "
+ ],
+ " — خروجی ": [
+  " — exit "
+ ],
+ ")؛ اتصال دوباره #": [
+  "); reconnect #"
+ ],
+ ": شروع ": [
+  ": starting "
+ ],
+ "Firefox در ": [
+  "Firefox in "
+ ],
+ "Firefox وصل نشد": [
+  "Firefox did not connect"
+ ],
+ "Firefox کار نکرد (": [
+  "Firefox did not work ("
+ ],
+ "Firefox: آماده در ": [
+  "Firefox: ready in "
+ ],
+ "Firefox: اتصال دوباره #": [
+  "Firefox: reconnecting #"
+ ],
+ "Firefox: از حساب خارج شدید (توکن‌ها از این دستگاه پاک شد)": [
+  "Firefox: signed out (tokens removed from this device)"
+ ],
+ "Firefox: تونل بسته شد — ": [
+  "Firefox: tunnel closed — "
+ ],
+ "Firefox: دوباره وصل شد، بررسی داده…": [
+  "Firefox: reconnected, checking data…"
+ ],
+ "Firefox: سهمیه ": [
+  "Firefox: quota "
+ ],
+ "Firefox: ورود با توکن حساب و ساخت تونل… (تا ۲ دقیقه)": [
+  "Firefox: signing in with the account token and building the tunnel… (up to 2 min)"
+ ],
+ "Firefox: ورود موفق با حساب خودتان": [
+  "Firefox: signed in with your own account"
+ ],
+ "Firefox: ورود ناموفق — ": [
+  "Firefox: sign-in failed — "
+ ],
+ "Firefox: پردازش پایان یافت (کد ": [
+  "Firefox: process ended (code "
+ ],
+ "VPN توسط سیستم قطع شد": [
+  "VPN disconnected by the system"
+ ],
+ "VPN فعال است": [
+  "VPN is active"
+ ],
+ "اتصال": [
+  "Connect"
+ ],
+ "اتصال [Firefox]: SOCKS 127.0.0.1:": [
+  "Connecting [Firefox]: SOCKS 127.0.0.1:"
+ ],
+ "اتصال دوباره": [
+  "Reconnecting"
+ ],
+ "اتصال قطع شد، تلاش دوباره…": [
+  "Connection dropped, retrying…"
+ ],
+ "اجازهٔ VPN داده نشده": [
+  "VPN permission not granted"
+ ],
+ "انتقال": [
+  "Transport"
+ ],
+ "انتقال:  ": [
+  "Transport:  "
+ ],
+ "اول با حساب فایرفاکس خودتان وارد شوید": [
+  "Sign in with your own Firefox account first"
+ ],
+ "ایمیل": [
+  "Email"
+ ],
+ "ایمیل و رمز عبور را وارد کنید": [
+  "Enter your email and password"
+ ],
+ "این برنامه فقط حالت Firefox را دارد: با حساب Firefox خودتان وارد می‌شود و از شبکهٔ پروکسی Firefox / Mozilla VPN استفاده می‌کند. هیچ حسابی ساخته نمی‌شود.": [
+  "This app has only the Firefox mode: it signs in with your own Firefox account and uses the Firefox / Mozilla VPN proxy network. No account is ever created."
+ ],
+ "این دستگاه اجازهٔ VPN نمی‌دهد: ": [
+  "This device does not allow VPN apps: "
+ ],
+ "با حساب Firefox خودتان وارد شوید. رمز عبور فقط یک‌بار به هسته داده می‌شود و ذخیره نمی‌شود؛ فقط توکن ورود روی این دستگاه می‌ماند.": [
+  "Sign in with your own Firefox account. The password is passed to the core once and never stored; only the sign-in token stays on this device."
+ ],
+ "بازیابی حساب از طریق رله‌ها: ": [
+  "Account recovery via relays: "
+ ],
+ "باقی‌مانده ": [
+  "remaining "
+ ],
+ "بررسی تصویر…": [
+  "Checking image…"
+ ],
+ "بررسی کد…": [
+  "Checking code…"
+ ],
+ "بستن": [
+  "Close"
+ ],
+ "به‌روزرسانی فهرست": [
+  "Refresh list"
+ ],
+ "تأیید": [
+  "Confirm"
+ ],
+ "تصویر امنیتی": [
+  "Security image"
+ ],
+ "تلاش دوباره": [
+  "Try again"
+ ],
+ "تنظیمات": [
+  "Settings"
+ ],
+ "توکن‌های ورود از این دستگاه پاک می‌شوند (خود حساب دست نمی‌خورد). ادامه می‌دهید؟": [
+  "The sign-in tokens will be removed from this device (the account itself is untouched). Continue?"
+ ],
+ "حساب Firefox:  ": [
+  "Firefox account:  "
+ ],
+ "حساب خارج شد یا سهمیه تمام شد": [
+  "signed out or quota used up"
+ ],
+ "خاموش": [
+  "off"
+ ],
+ "خروج": [
+  "Sign out"
+ ],
+ "خروج از حساب": [
+  "Sign out"
+ ],
+ "خطا": [
+  "Error"
+ ],
+ "خطا: ": [
+  "Error: "
+ ],
+ "خطا: Firefox: ": [
+  "Error: Firefox: "
+ ],
+ "خودکار (HTTP/3 سپس HTTP/2)": [
+  "Auto (HTTP/3 then HTTP/2)"
+ ],
+ "داده رد نمی‌شود؛ اتصال دوباره Firefox…": [
+  "No data passing; reconnecting Firefox…"
+ ],
+ "در حال اتصال…": [
+  "Connecting…"
+ ],
+ "درباره": [
+  "About"
+ ],
+ "درباره و مجوزها": [
+  "About & licenses"
+ ],
+ "دریافت فهرست مکان‌ها…": [
+  "Fetching location list…"
+ ],
+ "رمز عبور": [
+  "Password"
+ ],
+ "روشن": [
+  "on"
+ ],
+ "زبان": [
+  "Language"
+ ],
+ "زبان: ": [
+  "Language: "
+ ],
+ "سهمیهٔ ماهانه: ": [
+  "Monthly quota: "
+ ],
+ "صبر کنید…": [
+  "Please wait…"
+ ],
+ "صفحهٔ اجازهٔ VPN روی این تلویزیون پیدا نشد: ": [
+  "This TV has no VPN permission screen: "
+ ],
+ "فهرست مکان‌ها دریافت نشد": [
+  "Could not fetch the location list"
+ ],
+ "قطع": [
+  "Disconnect"
+ ],
+ "قطع شد": [
+  "Disconnected"
+ ],
+ "لغو": [
+  "Cancel"
+ ],
+ "متصل": [
+  "Connected"
+ ],
+ "متصل شد: ": [
+  "Connected: "
+ ],
+ "متصل ولی داده‌ای برنمی‌گردد (": [
+  "Connected but no data coming back ("
+ ],
+ "مجوزها": [
+  "Licenses"
+ ],
+ "مکان سرور": [
+  "Server location"
+ ],
+ "مکان سرور:  ": [
+  "Server location:  "
+ ],
+ "مکان: ": [
+  "Location: "
+ ],
+ "نوشتهٔ داخل تصویر را وارد کنید": [
+  "Enter the text in the image"
+ ],
+ "هستهٔ Firefox روی این دستگاه نصب نیست": [
+  "The Firefox core is not installed on this device"
+ ],
+ "ورود": [
+  "Sign in"
+ ],
+ "ورود با حساب Firefox": [
+  "Sign in with Firefox account"
+ ],
+ "ورود به Firefox": [
+  "Firefox sign-in"
+ ],
+ "ورود لغو شد": [
+  "Sign-in cancelled"
+ ],
+ "ورود موفق": [
+  "Signed in"
+ ],
+ "ورود ناموفق": [
+  "Sign-in failed"
+ ],
+ "ورود ناموفق بود": [
+  "Sign-in failed"
+ ],
+ "ورود…": [
+  "Signing in…"
+ ],
+ "پاسخ": [
+  "Answer"
+ ],
+ "پروتکل: ": [
+  "Protocol: "
+ ],
+ "پیشنهادی (خودکار)": [
+  "Recommended (auto)"
+ ],
+ "کد": [
+  "Code"
+ ],
+ "کد تأیید": [
+  "Verification code"
+ ],
+ "کدی را که به ایمیل شما (یا برنامهٔ احراز هویت) فرستاده شد وارد کنید": [
+  "Enter the code sent to your email (or authenticator app)"
+ ],
+ "گزارش (لاگ)": [
+  "Log"
+ ]
+}
