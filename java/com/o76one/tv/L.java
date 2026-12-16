@@ -11,10 +11,13 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.HashMap;
 
-/** UI language: Persian (source strings) and English (assets/i18n.json: "fa": ["en"]). From com.o76one.app.L. */
+/**
+ * UI language: Persian (source strings, RTL), English and Simplified Chinese (LTR) from assets/i18n.json:
+ * "fa": ["en", "zh-Hans"]. From com.o76one.app.L.
+ */
 public final class L {
-    public static final String[] CODES = {"fa", "en"};
-    public static final String[] NAMES = {"فارسی", "English"};
+    public static final String[] CODES = {"fa", "en", "zh"};
+    public static final String[] NAMES = {"فارسی", "English", "简体中文"};
     private static volatile String lang = "fa";
     private static volatile HashMap<String, String> map = new HashMap<>();
     private static Context app;
@@ -44,8 +47,9 @@ public final class L {
 
     private static void load(String code) {
         HashMap<String, String> m = new HashMap<>();
-        boolean en = "en".equals(code);
-        if (en && app != null) {
+        int col = "en".equals(code) ? 0 : "zh".equals(code) ? 1 : -1;
+        boolean ok = col >= 0;
+        if (ok && app != null) {
             try (InputStream in = app.getAssets().open("i18n.json")) {
                 ByteArrayOutputStream bo = new ByteArrayOutputStream();
                 byte[] b = new byte[16384];
@@ -56,15 +60,17 @@ public final class L {
                 while (it.hasNext()) {
                     String k = it.next();
                     JSONArray a = o.getJSONArray(k);
-                    m.put(k, a.getString(0));
+                    String v = a.optString(col, "");
+                    if (v.isEmpty()) v = a.optString(0, k); // missing Chinese -> English
+                    m.put(k, v);
                 }
             } catch (Throwable t) {
-                en = false;
+                ok = false;
                 m.clear();
             }
         }
         map = m;
-        lang = en ? "en" : "fa";
+        lang = ok && app != null ? CODES[col + 1] : "fa";
     }
 
     /** translate a Persian source string; unknown strings stay Persian */

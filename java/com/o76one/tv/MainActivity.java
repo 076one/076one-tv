@@ -64,6 +64,8 @@ public class MainActivity extends Activity {
         L.init(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         build();
+        // v1.1: quiet update check (setting, default on), at most once a day; not again after a language change
+        if (b == null) h.postDelayed(() -> { if (!isFinishing()) Updater.autoCheckOnStart(this); }, 5000);
     }
 
     @Override protected void onResume() {
@@ -311,11 +313,11 @@ public class MainActivity extends Activity {
     }
 
     // ---------------- dialogs ----------------
-    private AlertDialog.Builder dlg(String title) {
+    AlertDialog.Builder dlg(String title) {
         return new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(title);
     }
 
-    private void showBig(AlertDialog d) {
+    void showBig(AlertDialog d) {
         d.show();
         // bigger list rows / text for the 10-foot UI
         try {
@@ -410,7 +412,7 @@ public class MainActivity extends Activity {
         return e;
     }
 
-    private LinearLayout box() {
+    LinearLayout box() {
         LinearLayout v = new LinearLayout(this);
         v.setOrientation(LinearLayout.VERTICAL);
         v.setPadding(dp(28), dp(12), dp(28), dp(4));
@@ -549,6 +551,7 @@ public class MainActivity extends Activity {
         String[] items = {
                 L.t("زبان: ") + L.NAMES[L.index()],
                 L.t("بازیابی حساب از طریق رله‌ها: ") + (Fox.recovery(this) ? L.t("روشن") : L.t("خاموش")),
+                L.t("بررسی خودکار به‌روزرسانی (روزی یک بار): ") + (Updater.autoCheck(this) ? L.t("روشن") : L.t("خاموش")),
                 L.t("گزارش (لاگ)"),
                 L.t("درباره و مجوزها"),
         };
@@ -557,7 +560,10 @@ public class MainActivity extends Activity {
             else if (w == 1) {
                 Fox.setRecovery(this, !Fox.recovery(this));
                 toast(L.t("بازیابی حساب از طریق رله‌ها: ") + (Fox.recovery(this) ? L.t("روشن") : L.t("خاموش")));
-            } else if (w == 2) textDialog(L.t("گزارش (لاگ)"), TvApp.recent(120));
+            } else if (w == 2) {
+                Updater.setAutoCheck(this, !Updater.autoCheck(this));
+                toast(L.t("بررسی خودکار به‌روزرسانی (روزی یک بار): ") + (Updater.autoCheck(this) ? L.t("روشن") : L.t("خاموش")));
+            } else if (w == 3) textDialog(L.t("گزارش (لاگ)"), TvApp.recent(120));
             else aboutDialog();
         }).setNegativeButton(L.t("بستن"), null).create());
     }
@@ -573,17 +579,42 @@ public class MainActivity extends Activity {
     }
 
     private void aboutDialog() {
-        String ver = "";
-        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
-        String msg = "076one TV v" + ver + "\n\n"
-                + "Developed by Vahid - 076one\nhttps://github.com/076one/076one-vpn\n\n"
-                + L.t("این برنامه فقط حالت Firefox را دارد: با حساب Firefox خودتان وارد می‌شود و از شبکهٔ پروکسی Firefox / Mozilla VPN استفاده می‌کند. هیچ حسابی ساخته نمی‌شود.") + "\n\n"
-                + "libfpn: Predator VPN core v" + Fox.VERSION + " (" + Fox.REPO + "), GPL-3.0-or-later.\n"
+        String ver = Updater.ownName(this);
+        ScrollView sv = new ScrollView(this);
+        sv.setFocusable(true);
+        LinearLayout v = box();
+        v.setPadding(dp(32), dp(20), dp(32), dp(8));
+        TextView name = text("076one TV", 30, TXT, true);
+        name.setGravity(Gravity.CENTER);
+        v.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView vt = text(L.t("نسخه ") + ver, 18, DIM, false);
+        vt.setGravity(Gravity.CENTER);
+        v.addView(vt, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView dev = text("Developed by Vahid - 076one", 24, ACCENT, true);
+        dev.setGravity(Gravity.CENTER);
+        dev.setTextDirection(View.TEXT_DIRECTION_LTR);
+        dev.setPadding(0, dp(14), 0, dp(14));
+        v.addView(dev, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView desc = text(L.t("این برنامه فقط حالت Firefox را دارد: با حساب Firefox خودتان وارد می‌شود و از شبکهٔ پروکسی Firefox / Mozilla VPN استفاده می‌کند. هیچ حسابی ساخته نمی‌شود."), 18, TXT, false);
+        v.addView(desc);
+        TextView gh = text("github.com/076one/076one-tv", 20, TXT, true);
+        gh.setGravity(Gravity.CENTER);
+        gh.setTextDirection(View.TEXT_DIRECTION_LTR);
+        gh.setPadding(0, dp(14), 0, dp(10));
+        v.addView(gh, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView tech = text("libfpn: Predator VPN core v" + Fox.VERSION + " (" + Fox.REPO + "), GPL-3.0-or-later.\n"
                 + "o76core svpn: based on usque (MIT).\n"
-                + "Not affiliated with or endorsed by Mozilla. Firefox is a trademark of the Mozilla Foundation.";
-        showBig(dlg(L.t("درباره")).setMessage(msg)
-                .setPositiveButton(L.t("مجوزها"), (a, b) -> licensesDialog())
-                .setNegativeButton(L.t("بستن"), null).create());
+                + "Not affiliated with or endorsed by Mozilla. Firefox is a trademark of the Mozilla Foundation.", 14, DIM, false);
+        tech.setTextDirection(View.TEXT_DIRECTION_LTR);
+        v.addView(tech);
+        sv.addView(v);
+        AlertDialog d = dlg(L.t("درباره")).setView(sv)
+                .setPositiveButton(L.t("بررسی به‌روزرسانی"), (a, b) -> Updater.check(this, false))
+                .setNeutralButton(L.t("مجوزها"), (a, b) -> licensesDialog())
+                .setNegativeButton(L.t("بستن"), null).create();
+        showBig(d);
+        android.widget.Button pos = d.getButton(AlertDialog.BUTTON_POSITIVE);
+        if (pos != null) pos.requestFocus();
     }
 
     private void licensesDialog() {
@@ -619,5 +650,5 @@ public class MainActivity extends Activity {
         sv.requestFocus();
     }
 
-    private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
+    void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 }

@@ -1,302 +1,534 @@
 {
  "  (خروج)": [
-  "  (sign out)"
+  "  (sign out)",
+  "  （退出）"
+ ],
+ " (از داخل تونل)": [
+  " (through the tunnel)",
+  "（通过隧道）"
  ],
  " (بازیابی حساب از طریق رله‌ها روشن)": [
-  " (account recovery via relays on)"
+  " (account recovery via relays on)",
+  "（已开启通过中继恢复账户）"
+ ],
+ " (مستقیم)": [
+  " (direct)",
+  "（直接）"
  ],
  " از ": [
-  " of "
+  " of ",
+  " / "
  ],
  " ثانیه تونل تأییدشده نساخت": [
-  " s did not build a verified tunnel"
+  " s did not build a verified tunnel",
+  " 秒内未建立已验证的隧道"
  ],
  " ثانیه دیگر…": [
-  " s…"
+  " s…",
+  " 秒…"
  ],
  " ثانیه — ": [
-  " s — "
+  " s — ",
+  " 秒 — "
  ],
  " مکان دریافت شد": [
-  " locations received"
+  " locations received",
+  " 个位置已获取"
  ],
  " مکان=": [
-  " location="
+  " location=",
+  " 位置="
  ],
  " — ": [
+  " — ",
   " — "
  ],
  " — خروجی ": [
-  " — exit "
+  " — exit ",
+  " — 出口 "
  ],
  ")؛ اتصال دوباره #": [
-  "); reconnect #"
+  "); reconnect #",
+  "）；重新连接 #"
+ ],
+ ")؛ تلاش مستقیم": [
+  "); trying directly",
+  "）；正在直接尝试"
  ],
  ": شروع ": [
-  ": starting "
+  ": starting ",
+  "：正在启动 "
  ],
  "Firefox در ": [
-  "Firefox in "
+  "Firefox in ",
+  "Firefox 用时 "
  ],
  "Firefox وصل نشد": [
-  "Firefox did not connect"
+  "Firefox did not connect",
+  "Firefox 未能连接"
  ],
  "Firefox کار نکرد (": [
-  "Firefox did not work ("
+  "Firefox did not work (",
+  "Firefox 无法工作（"
  ],
  "Firefox: آماده در ": [
-  "Firefox: ready in "
+  "Firefox: ready in ",
+  "Firefox：已就绪，用时 "
  ],
  "Firefox: اتصال دوباره #": [
-  "Firefox: reconnecting #"
+  "Firefox: reconnecting #",
+  "Firefox：正在重新连接 #"
  ],
  "Firefox: از حساب خارج شدید (توکن‌ها از این دستگاه پاک شد)": [
-  "Firefox: signed out (tokens removed from this device)"
+  "Firefox: signed out (tokens removed from this device)",
+  "Firefox：已退出（令牌已从本设备删除）"
  ],
  "Firefox: تونل بسته شد — ": [
-  "Firefox: tunnel closed — "
+  "Firefox: tunnel closed — ",
+  "Firefox：隧道已关闭 — "
  ],
  "Firefox: دوباره وصل شد، بررسی داده…": [
-  "Firefox: reconnected, checking data…"
+  "Firefox: reconnected, checking data…",
+  "Firefox：已重新连接，正在检查数据…"
  ],
  "Firefox: سهمیه ": [
-  "Firefox: quota "
+  "Firefox: quota ",
+  "Firefox：配额 "
  ],
  "Firefox: ورود با توکن حساب و ساخت تونل… (تا ۲ دقیقه)": [
-  "Firefox: signing in with the account token and building the tunnel… (up to 2 min)"
+  "Firefox: signing in with the account token and building the tunnel… (up to 2 min)",
+  "Firefox：正在使用账户令牌登录并建立隧道…（最多 2 分钟）"
  ],
  "Firefox: ورود موفق با حساب خودتان": [
-  "Firefox: signed in with your own account"
+  "Firefox: signed in with your own account",
+  "Firefox：已使用您自己的账户登录"
  ],
  "Firefox: ورود ناموفق — ": [
-  "Firefox: sign-in failed — "
+  "Firefox: sign-in failed — ",
+  "Firefox：登录失败 — "
  ],
  "Firefox: پردازش پایان یافت (کد ": [
-  "Firefox: process ended (code "
+  "Firefox: process ended (code ",
+  "Firefox：进程已结束（代码 "
  ],
  "VPN توسط سیستم قطع شد": [
-  "VPN disconnected by the system"
+  "VPN disconnected by the system",
+  "VPN 已被系统断开"
  ],
  "VPN فعال است": [
-  "VPN is active"
+  "VPN is active",
+  "VPN 已启用"
  ],
  "اتصال": [
-  "Connect"
+  "Connect",
+  "连接"
  ],
  "اتصال [Firefox]: SOCKS 127.0.0.1:": [
-  "Connecting [Firefox]: SOCKS 127.0.0.1:"
+  "Connecting [Firefox]: SOCKS 127.0.0.1:",
+  "正在连接 [Firefox]：SOCKS 127.0.0.1:"
  ],
  "اتصال دوباره": [
-  "Reconnecting"
+  "Reconnecting",
+  "正在重新连接"
  ],
  "اتصال قطع شد، تلاش دوباره…": [
-  "Connection dropped, retrying…"
+  "Connection dropped, retrying…",
+  "连接已断开，正在重试…"
  ],
  "اجازهٔ VPN داده نشده": [
-  "VPN permission not granted"
+  "VPN permission not granted",
+  "未授予 VPN 权限"
+ ],
+ "اجازهٔ نصب": [
+  "Install permission",
+  "安装权限"
+ ],
+ "امضای فایل APK پیدا نشد": [
+  "The APK file has no signature",
+  "APK 文件没有签名"
  ],
  "انتقال": [
-  "Transport"
+  "Transport",
+  "传输方式"
  ],
  "انتقال:  ": [
-  "Transport:  "
+  "Transport:  ",
+  "传输方式：  "
  ],
  "اول با حساب فایرفاکس خودتان وارد شوید": [
-  "Sign in with your own Firefox account first"
+  "Sign in with your own Firefox account first",
+  "请先使用您自己的 Firefox 账户登录"
  ],
  "ایمیل": [
-  "Email"
+  "Email",
+  "电子邮箱"
  ],
  "ایمیل و رمز عبور را وارد کنید": [
-  "Enter your email and password"
+  "Enter your email and password",
+  "请输入电子邮箱和密码"
  ],
  "این برنامه فقط حالت Firefox را دارد: با حساب Firefox خودتان وارد می‌شود و از شبکهٔ پروکسی Firefox / Mozilla VPN استفاده می‌کند. هیچ حسابی ساخته نمی‌شود.": [
-  "This app has only the Firefox mode: it signs in with your own Firefox account and uses the Firefox / Mozilla VPN proxy network. No account is ever created."
+  "This app has only the Firefox mode: it signs in with your own Firefox account and uses the Firefox / Mozilla VPN proxy network. No account is ever created.",
+  "本应用仅提供 Firefox 模式：使用您自己的 Firefox 账户登录，并使用 Firefox / Mozilla VPN 代理网络。不会创建任何账户。"
  ],
  "این دستگاه اجازهٔ VPN نمی‌دهد: ": [
-  "This device does not allow VPN apps: "
+  "This device does not allow VPN apps: ",
+  "此设备不允许 VPN 应用："
  ],
  "با حساب Firefox خودتان وارد شوید. رمز عبور فقط یک‌بار به هسته داده می‌شود و ذخیره نمی‌شود؛ فقط توکن ورود روی این دستگاه می‌ماند.": [
-  "Sign in with your own Firefox account. The password is passed to the core once and never stored; only the sign-in token stays on this device."
+  "Sign in with your own Firefox account. The password is passed to the core once and never stored; only the sign-in token stays on this device.",
+  "使用您自己的 Firefox 账户登录。密码仅传给核心一次，绝不保存；只有登录令牌保留在本设备上。"
+ ],
+ "باز کردن تنظیمات": [
+  "Open settings",
+  "打开设置"
  ],
  "بازیابی حساب از طریق رله‌ها: ": [
-  "Account recovery via relays: "
+  "Account recovery via relays: ",
+  "通过中继恢复账户："
  ],
  "باقی‌مانده ": [
-  "remaining "
+  "remaining ",
+  "剩余 "
+ ],
+ "برای نصب نسخهٔ تازه، اجازهٔ «نصب برنامه‌های ناشناس» را به 076one TV بدهید، برگردید و دوباره «بررسی به‌روزرسانی» را بزنید (فایل دانلودشده دوباره استفاده می‌شود).": [
+  "To install the new version, allow 076one TV to “install unknown apps”, come back and press “Check for updates” again (the downloaded file is reused).",
+  "要安装新版本，请允许 076one TV“安装未知应用”，然后返回并再次点击“检查更新”（将重复使用已下载的文件）。"
+ ],
+ "بررسی SHA-256 و امضای فایل…": [
+  "Checking the SHA-256 and the file's signature…",
+  "正在检查 SHA-256 和文件签名…"
+ ],
+ "بررسی به‌روزرسانی": [
+  "Check for updates",
+  "检查更新"
+ ],
+ "بررسی به‌روزرسانی ناموفق": [
+  "Update check failed",
+  "检查更新失败"
+ ],
+ "بررسی به‌روزرسانی ناموفق: ": [
+  "Update check failed: ",
+  "检查更新失败："
  ],
  "بررسی تصویر…": [
-  "Checking image…"
+  "Checking image…",
+  "正在检查图片…"
+ ],
+ "بررسی خودکار به‌روزرسانی (روزی یک بار): ": [
+  "Automatic update check (once a day): ",
+  "自动检查更新（每天一次）："
  ],
  "بررسی کد…": [
-  "Checking code…"
+  "Checking code…",
+  "正在检查验证码…"
  ],
  "بستن": [
-  "Close"
+  "Close",
+  "关闭"
+ ],
+ "بعداً": [
+  "Later",
+  "稍后"
+ ],
+ "به‌روزرسانی": [
+  "Update",
+  "更新"
  ],
  "به‌روزرسانی فهرست": [
-  "Refresh list"
+  "Refresh list",
+  "刷新列表"
+ ],
+ "به‌روزرسانی ناموفق": [
+  "Update failed",
+  "更新失败"
+ ],
+ "به‌روزرسانی ناموفق: ": [
+  "Update failed: ",
+  "更新失败："
+ ],
+ "به‌روزرسانی: SHA-256 و امضا درست است؛ باز کردن نصب‌کنندهٔ سیستم": [
+  "Update: SHA-256 and signature are correct; opening the system installer",
+  "更新：SHA-256 和签名正确；正在打开系统安装程序"
+ ],
+ "به‌روزرسانی: از داخل تونل نشد (": [
+  "Update: failed through the tunnel (",
+  "更新：通过隧道失败（"
+ ],
+ "به‌روزرسانی: دانلود شد [": [
+  "Update: downloaded [",
+  "更新：已下载 ["
  ],
  "تأیید": [
-  "Confirm"
+  "Confirm",
+  "确定"
  ],
  "تصویر امنیتی": [
-  "Security image"
+  "Security image",
+  "安全图片"
  ],
  "تلاش دوباره": [
-  "Try again"
+  "Try again",
+  "重试"
  ],
  "تنظیمات": [
-  "Settings"
+  "Settings",
+  "设置"
  ],
  "توکن‌های ورود از این دستگاه پاک می‌شوند (خود حساب دست نمی‌خورد). ادامه می‌دهید؟": [
-  "The sign-in tokens will be removed from this device (the account itself is untouched). Continue?"
+  "The sign-in tokens will be removed from this device (the account itself is untouched). Continue?",
+  "登录令牌将从本设备删除（账户本身不受影响）。是否继续？"
  ],
  "حساب Firefox:  ": [
-  "Firefox account:  "
+  "Firefox account:  ",
+  "Firefox 账户：  "
  ],
  "حساب خارج شد یا سهمیه تمام شد": [
-  "signed out or quota used up"
+  "signed out or quota used up",
+  "已退出或配额已用完"
  ],
  "خاموش": [
-  "off"
+  "off",
+  "关"
  ],
  "خروج": [
-  "Sign out"
+  "Sign out",
+  "退出登录"
  ],
  "خروج از حساب": [
-  "Sign out"
+  "Sign out",
+  "退出登录"
  ],
  "خطا": [
-  "Error"
+  "Error",
+  "错误"
  ],
  "خطا: ": [
-  "Error: "
+  "Error: ",
+  "错误："
  ],
  "خطا: Firefox: ": [
-  "Error: Firefox: "
+  "Error: Firefox: ",
+  "错误：Firefox："
  ],
  "خودکار (HTTP/3 سپس HTTP/2)": [
-  "Auto (HTTP/3 then HTTP/2)"
+  "Auto (HTTP/3 then HTTP/2)",
+  "自动（先 HTTP/3 后 HTTP/2）"
  ],
  "داده رد نمی‌شود؛ اتصال دوباره Firefox…": [
-  "No data passing; reconnecting Firefox…"
+  "No data passing; reconnecting Firefox…",
+  "没有数据通过；正在重新连接 Firefox…"
+ ],
+ "دانلود": [
+  "Download",
+  "下载"
+ ],
+ "دانلود…": [
+  "Downloading…",
+  "正在下载…"
  ],
  "در حال اتصال…": [
-  "Connecting…"
+  "Connecting…",
+  "正在连接…"
+ ],
+ "در حال بررسی به‌روزرسانی…": [
+  "Checking for updates…",
+  "正在检查更新…"
  ],
  "درباره": [
-  "About"
+  "About",
+  "关于"
  ],
  "درباره و مجوزها": [
-  "About & licenses"
+  "About & licenses",
+  "关于与许可证"
  ],
  "دریافت فهرست مکان‌ها…": [
-  "Fetching location list…"
+  "Fetching location list…",
+  "正在获取位置列表…"
  ],
  "رمز عبور": [
-  "Password"
+  "Password",
+  "密码"
  ],
  "روشن": [
-  "on"
+  "on",
+  "开"
  ],
  "زبان": [
-  "Language"
+  "Language",
+  "语言"
  ],
  "زبان: ": [
-  "Language: "
+  "Language: ",
+  "语言："
  ],
  "سهمیهٔ ماهانه: ": [
-  "Monthly quota: "
+  "Monthly quota: ",
+  "每月配额："
+ ],
+ "شما آخرین نسخه را دارید": [
+  "You have the latest version",
+  "您已是最新版本"
  ],
  "صبر کنید…": [
-  "Please wait…"
+  "Please wait…",
+  "请稍候…"
  ],
  "صفحهٔ اجازهٔ VPN روی این تلویزیون پیدا نشد: ": [
-  "This TV has no VPN permission screen: "
+  "This TV has no VPN permission screen: ",
+  "此电视没有 VPN 权限界面："
+ ],
+ "صفحهٔ تنظیمات روی این تلویزیون پیدا نشد": [
+  "This TV has no such settings screen",
+  "此电视上找不到该设置界面"
+ ],
+ "فایل APK خوانده نشد": [
+  "The APK file could not be read",
+  "无法读取 APK 文件"
+ ],
+ "فایل با کلید دیگری امضا شده: ": [
+  "The file is signed with another key: ",
+  "该文件由其他密钥签名："
+ ],
+ "فایل مناسب این دستگاه در این نسخه پیدا نشد.": [
+  "This release has no file for this device.",
+  "此版本中没有适合本设备的文件。"
  ],
  "فهرست مکان‌ها دریافت نشد": [
-  "Could not fetch the location list"
+  "Could not fetch the location list",
+  "无法获取位置列表"
  ],
  "قطع": [
-  "Disconnect"
+  "Disconnect",
+  "断开"
  ],
  "قطع شد": [
-  "Disconnected"
+  "Disconnected",
+  "已断开"
  ],
  "لغو": [
-  "Cancel"
+  "Cancel",
+  "取消"
+ ],
+ "لغو شد": [
+  "Cancelled",
+  "已取消"
  ],
  "متصل": [
-  "Connected"
+  "Connected",
+  "已连接"
  ],
  "متصل شد: ": [
-  "Connected: "
+  "Connected: ",
+  "已连接："
  ],
  "متصل ولی داده‌ای برنمی‌گردد (": [
-  "Connected but no data coming back ("
+  "Connected but no data coming back (",
+  "已连接但没有数据返回（"
  ],
  "مجوزها": [
-  "Licenses"
+  "Licenses",
+  "许可证"
  ],
  "مکان سرور": [
-  "Server location"
+  "Server location",
+  "服务器位置"
  ],
  "مکان سرور:  ": [
-  "Server location:  "
+  "Server location:  ",
+  "服务器位置：  "
  ],
  "مکان: ": [
-  "Location: "
+  "Location: ",
+  "位置："
+ ],
+ "نسخه ": [
+  "Version ",
+  "版本 "
+ ],
+ "نسخهٔ تازه موجود است": [
+  "A new version is available",
+  "有新版本可用"
+ ],
+ "نسخهٔ تازه: ": [
+  "New version: ",
+  "新版本："
+ ],
+ "نسخهٔ نصب‌شده: ": [
+  "Installed version: ",
+  "已安装版本："
+ ],
+ "نصب‌کنندهٔ سیستم باز نشد: ": [
+  "The system installer did not open: ",
+  "无法打开系统安装程序："
  ],
  "نوشتهٔ داخل تصویر را وارد کنید": [
-  "Enter the text in the image"
+  "Enter the text in the image",
+  "请输入图片中的文字"
  ],
  "هستهٔ Firefox روی این دستگاه نصب نیست": [
-  "The Firefox core is not installed on this device"
+  "The Firefox core is not installed on this device",
+  "此设备上未安装 Firefox 核心"
  ],
  "ورود": [
-  "Sign in"
+  "Sign in",
+  "登录"
  ],
  "ورود با حساب Firefox": [
-  "Sign in with Firefox account"
+  "Sign in with Firefox account",
+  "使用 Firefox 账户登录"
  ],
  "ورود به Firefox": [
-  "Firefox sign-in"
+  "Firefox sign-in",
+  "Firefox 登录"
  ],
  "ورود لغو شد": [
-  "Sign-in cancelled"
+  "Sign-in cancelled",
+  "登录已取消"
  ],
  "ورود موفق": [
-  "Signed in"
+  "Signed in",
+  "登录成功"
  ],
  "ورود ناموفق": [
-  "Sign-in failed"
+  "Sign-in failed",
+  "登录失败"
  ],
  "ورود ناموفق بود": [
-  "Sign-in failed"
+  "Sign-in failed",
+  "登录失败"
  ],
  "ورود…": [
-  "Signing in…"
+  "Signing in…",
+  "正在登录…"
  ],
  "پاسخ": [
-  "Answer"
+  "Answer",
+  "答案"
  ],
  "پروتکل: ": [
-  "Protocol: "
+  "Protocol: ",
+  "协议："
  ],
  "پیشنهادی (خودکار)": [
-  "Recommended (auto)"
+  "Recommended (auto)",
+  "推荐（自动）"
  ],
  "کد": [
-  "Code"
+  "Code",
+  "验证码"
  ],
  "کد تأیید": [
-  "Verification code"
+  "Verification code",
+  "验证码"
  ],
  "کدی را که به ایمیل شما (یا برنامهٔ احراز هویت) فرستاده شد وارد کنید": [
-  "Enter the code sent to your email (or authenticator app)"
+  "Enter the code sent to your email (or authenticator app)",
+  "请输入发送到您电子邮箱（或身份验证器应用）的验证码"
  ],
  "گزارش (لاگ)": [
-  "Log"
+  "Log",
+  "日志"
  ]
 }

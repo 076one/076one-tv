@@ -36,6 +36,8 @@ public class TvVpnService extends VpnService {
     public static volatile long rxTotal, txTotal, realRtt;
     public static volatile double downBps, upBps;
     public static volatile int attempts;
+    /** libfpn's local SOCKS5 port while a tunnel runs (0 = none); the updater downloads through it */
+    public static volatile int socksPort;
 
     private volatile ParcelFileDescriptor tun;
     private volatile Process proc;           // svpn
@@ -179,6 +181,7 @@ public class TvVpnService extends VpnService {
             throw new InterruptedException("cancelled");
         }
         fRun = r;
+        socksPort = r.port;
         proto = r.proto.isEmpty() ? "h2" : r.proto;
         location = r.loc;
         exitIp = r.exit;
@@ -291,6 +294,7 @@ public class TvVpnService extends VpnService {
     private void stopFox() {
         Fox.Run r = fRun;
         fRun = null;
+        socksPort = 0;
         Fox.stop(r);
     }
 
