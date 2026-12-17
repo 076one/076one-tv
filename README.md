@@ -24,3 +24,6 @@ Signing certificate SHA-256: `3c02be5e274ee523d91bd2e79435a3fcca9b0c16ccf1e90173
 GPL-3.0-or-later (bundled components: libfpn/Predator GPL-3.0, usque MIT). See `assets/licenses/`.
 
 Developed by Vahid - 076one
+
+
+v1.2 builds libfpn from 076one-vpn `fpn/` with `patches/076one-vpn-fpn-quota-v1.2.patch` applied (live Firefox quota). Apply it with `git apply` in the 076one-vpn checkout before `GO_BUILD=1 ./build-tv.sh`.

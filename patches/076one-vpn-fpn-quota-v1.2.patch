@@ -1,0 +1,85 @@
+diff --git a/fpn/main.go b/fpn/main.go
+index 248a3cb..8030a9e 100644
+--- a/fpn/main.go
++++ b/fpn/main.go
+@@ -245,6 +245,12 @@ func main() {
+ 	b, h := open(*dir, *dns)
+ 	switch cmd {
+ 	case "status":
++		// v1.8.14: ask the service for the current quota first; the saved value froze at the one read at sign-in
++		if signed, _ := state(b)["signedIn"].(bool); signed {
++			if _, err := callTimeout(b, 25*time.Second, "account"); err != nil {
++				out("LOG quota refresh failed: %v", err)
++			}
++		}
+ 		s := state(b)
+ 		servers, _ := s["servers"].([]any)
+ 		j, _ := json.Marshal(map[string]any{"signedIn": s["signedIn"], "email": s["email"], "quota": s["quota"], "servers": len(servers)})
+@@ -369,7 +375,7 @@ func run(b *mobile.Backend, h *host, port int, transport, server string, recover
+ 					exit = fmt.Sprintf("%v %v", e["ip"], e["country"])
+ 				}
+ 				out("UP %v|%s|%s", s["protocol"], strings.TrimSpace(loc), strings.TrimSpace(exit))
+-				go quotaLoop(b, 10*time.Minute)
++				go quotaLoop(b, 5*time.Minute)
+ 			})
+ 			// v1.8.6: report the quota every time it changes, not only once at connect
+ 			if q, ok := s["quota"].(map[string]any); ok {
+@@ -501,8 +507,10 @@ func tlsThroughSocks(socks, ip string, port int, sni string, timeout time.Durati
+ // change it emits carries the new quota to onState, which prints a QUOTA line when the value moved.
+ func quotaLoop(b *mobile.Backend, every time.Duration) {
+ 	fails := 0
++	wait := 90 * time.Second // v1.8.14: first refresh soon after connect, then every `every`
+ 	for {
+-		time.Sleep(every)
++		time.Sleep(wait)
++		wait = every
+ 		if _, err := call(b, "account"); err != nil {
+ 			fails++
+ 			if fails <= 3 || fails%10 == 0 {
+@@ -513,3 +521,19 @@ func quotaLoop(b *mobile.Backend, every time.Duration) {
+ 		fails = 0
+ 	}
+ }
++
++// callTimeout (v1.8.14) runs call but gives up after d, so a slow network never hangs "status".
++func callTimeout(b *mobile.Backend, d time.Duration, ch string, args ...any) (json.RawMessage, error) {
++	type res struct {
++		j   json.RawMessage
++		err error
++	}
++	c := make(chan res, 1)
++	go func() { j, err := call(b, ch, args...); c <- res{j, err} }()
++	select {
++	case r := <-c:
++		return r.j, r.err
++	case <-time.After(d):
++		return nil, errors.New("timeout")
++	}
++}
+diff --git a/fpn/third_party/predator-core/MODIFICATIONS-076one.md b/fpn/third_party/predator-core/MODIFICATIONS-076one.md
+index b94c60e..98be866 100644
+--- a/fpn/third_party/predator-core/MODIFICATIONS-076one.md
++++ b/fpn/third_party/predator-core/MODIFICATIONS-076one.md
+@@ -6,3 +6,4 @@ Upstream: erfan-tahvilian/PredatorVPN v2.0.7. The rest of this directory is unch
+ - 2026-11-26, 076one v1.8.8: `mobile/control.go` — when the Firefox Accounts API returns an error with `retryAfter`, the value is appended to the error message as `[retryAfter=N]` so the app can show when sign-in unlocks.
+ 
+ The 076one front end `fpn/main.go` (also GPL-3.0-or-later) raised its captcha answer wait from 170 s to 10 minutes in v1.8.7.
++- 2026-12-17, 076one v1.8.14 / TV v1.2: `mobile/backend.go` — `refreshProfile` now always reads the live `x-quota-*` headers of a proxy-pass request and prefers them over the status body's `quotaRemaining`, which could stay frozen at the full limit.
+diff --git a/fpn/third_party/predator-core/mobile/backend.go b/fpn/third_party/predator-core/mobile/backend.go
+index e73fa24..f842f83 100644
+--- a/fpn/third_party/predator-core/mobile/backend.go
++++ b/fpn/third_party/predator-core/mobile/backend.go
+@@ -980,6 +980,13 @@ func (b *Backend) refreshProfile(ctx context.Context) (any, error) {
+ 	if err == nil {
+ 		d, _ := result.(map[string]any)
+ 		if yes(d, "limited_bandwidth") {
++			// 076one v1.8.14: the status body can carry a stale quotaRemaining (it stayed at the full limit), so
++			// always read the live x-quota-* headers of a proxy-pass request and prefer them.
++			if _, headers, passErr := b.pass(ctx); passErr == nil && headers.Get("x-quota-remaining") != "" {
++				d["quotaRemaining"] = headers.Get("x-quota-remaining")
++				d["quotaLimit"] = headers.Get("x-quota-limit")
++				d["quotaReset"] = headers.Get("x-quota-reset")
++			}
+ 			// Never record a successful refresh without obtaining the remaining-data value.
+ 			if str(d, "quotaRemaining") == "" {
+ 				_, headers, passErr := b.pass(ctx)

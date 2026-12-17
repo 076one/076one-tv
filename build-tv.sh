@@ -23,7 +23,7 @@ APKSIGNER_JAR="${APKSIGNER_JAR:-$T/x/android-14/lib/apksigner.jar}"
 KS="${KS:-$TOP/tv.jks}"
 : "${KS_PASS:?set KS_PASS (see README-local.md)}"
 export KS_PASS
-VER="${VER:-1.1}"
+VER="${VER:-1.2}"
 MIN_SDK=21
 J="$JAVA_HOME/bin"
 
